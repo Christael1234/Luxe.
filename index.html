@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Luxe - Premium Lifestyle Store</title>
+    <title>LETHEREAL - Streetwear Collection</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -13,12 +13,12 @@
     <nav class="navbar">
         <div class="nav-container">
             <div class="nav-logo">
-                <h2>Luxe</h2>
+                <img src="images/LETHEREAL.png" alt="LETHEREAL" class="logo-img">
             </div>
             <ul class="nav-menu">
                 <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#shop" class="nav-link">Shop</a></li>
                 <li><a href="#collections" class="nav-link">Collections</a></li>
+                <li><a href="#shop" class="nav-link">Shop</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
@@ -41,45 +41,49 @@
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-content">
-            <h1 class="hero-title">Craft Your Perfect Lifestyle</h1>
-            <p class="hero-subtitle">Discover curated collections of premium products that elevate your everyday experience</p>
+            <h1 class="hero-title">LETHEREAL</h1>
+            <p class="hero-subtitle">Streetwear that defines the culture</p>
             <div class="hero-buttons">
                 <a href="#shop" class="btn btn-primary">Shop Now</a>
-                <a href="#collections" class="btn btn-secondary">Explore Collections</a>
-            </div>
-        </div>
-        <div class="hero-image">
-            <div class="hero-card">
-                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Premium Products">
+                <a href="#collections" class="btn btn-secondary">View Collections</a>
             </div>
         </div>
     </section>
 
-    <!-- Featured Categories -->
-    <section class="categories">
+    <!-- Collections Section -->
+    <section id="collections" class="collections">
         <div class="container">
-            <h2 class="section-title">Shop by Category</h2>
-            <div class="category-grid">
-                <div class="category-card">
-                    <div class="category-image">
-                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Home & Living">
+            <h2 class="section-title">Collections</h2>
+            <div class="collection-grid">
+                <div class="collection-card">
+                    <div class="collection-image">
+                        <img src="images/artboard__5_-removebg-preview.png" alt="Hats Collection">
                     </div>
-                    <h3>Home & Living</h3>
-                    <p>Transform your space</p>
+                    <div class="collection-info">
+                        <h3>Hats</h3>
+                        <p>Premium headwear for the culture</p>
+                        <a href="#shop" class="collection-btn">Shop Hats</a>
+                    </div>
                 </div>
-                <div class="category-card">
-                    <div class="category-image">
-                        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Fashion">
+                <div class="collection-card">
+                    <div class="collection-image">
+                        <img src="images/artboard__16_-removebg-preview.png" alt="Sweaters Collection">
                     </div>
-                    <h3>Fashion</h3>
-                    <p>Express your style</p>
+                    <div class="collection-info">
+                        <h3>Sweaters</h3>
+                        <p>Comfort meets street style</p>
+                        <a href="#shop" class="collection-btn">Shop Sweaters</a>
+                    </div>
                 </div>
-                <div class="category-card">
-                    <div class="category-image">
-                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" alt="Electronics">
+                <div class="collection-card">
+                    <div class="collection-image">
+                        <img src="images/artboard__19_-removebg-preview.png" alt="Tees Collection">
                     </div>
-                    <h3>Electronics</h3>
-                    <p>Smart living solutions</p>
+                    <div class="collection-info">
+                        <h3>Tees</h3>
+                        <p>Essential streetwear pieces</p>
+                        <a href="#shop" class="collection-btn">Shop Tees</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -88,21 +92,20 @@
     <!-- Featured Products -->
     <section id="shop" class="products">
         <div class="container">
-            <h2 class="section-title">Featured Products</h2>
+            <h2 class="section-title">Featured Pieces</h2>
             <div class="product-grid">
                 <div class="product-card">
                     <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Premium Coffee Maker">
+                        <img src="images/artboard__17_-removebg-preview.png" alt="LETHEREAL Hat">
                         <div class="product-overlay">
                             <button class="quick-view">Quick View</button>
                         </div>
                     </div>
                     <div class="product-info">
-                        <h3>Premium Coffee Maker</h3>
-                        <p class="product-description">Artisan coffee experience at home</p>
+                        <h3>LETHEREAL Classic Tee</h3>
+                        <p class="product-description">Premium embroidered tee</p>
                         <div class="product-price">
-                            <span class="price">$299</span>
-                            <span class="original-price">$399</span>
+                            <span class="price">$45</span>
                         </div>
                         <button class="add-to-cart">Add to Cart</button>
                     </div>
@@ -110,17 +113,16 @@
 
                 <div class="product-card">
                     <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Designer Watch">
+                        <img src="images/artboard__16_-removebg-preview.png" alt="LETHEREAL Hoodie">
                         <div class="product-overlay">
                             <button class="quick-view">Quick View</button>
                         </div>
                     </div>
                     <div class="product-info">
-                        <h3>Designer Watch</h3>
-                        <p class="product-description">Timeless elegance meets modern design</p>
+                        <h3>LETHEREAL Hoodie</h3>
+                        <p class="product-description">Premium cotton blend</p>
                         <div class="product-price">
-                            <span class="price">$599</span>
-                            <span class="original-price">$799</span>
+                            <span class="price">$85</span>
                         </div>
                         <button class="add-to-cart">Add to Cart</button>
                     </div>
@@ -128,17 +130,16 @@
 
                 <div class="product-card">
                     <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" alt="Wireless Headphones">
+                        <img src="images/artboard__14_-removebg-preview.png" alt="LETHEREAL Tee">
                         <div class="product-overlay">
                             <button class="quick-view">Quick View</button>
                         </div>
                     </div>
                     <div class="product-info">
-                        <h3>Wireless Headphones</h3>
-                        <p class="product-description">Premium sound quality with noise cancellation</p>
+                        <h3>LETHEREAL Hoodie</h3>
+                        <p class="product-description">Essential streetwear</p>
                         <div class="product-price">
-                            <span class="price">$199</span>
-                            <span class="original-price">$249</span>
+                            <span class="price">$35</span>
                         </div>
                         <button class="add-to-cart">Add to Cart</button>
                     </div>
@@ -146,20 +147,35 @@
 
                 <div class="product-card">
                     <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Smart Home Hub">
+                        <img src="images/artboard__12_-removebg-preview.png" alt="LETHEREAL Hoodie">
                         <div class="product-overlay">
                             <button class="quick-view">Quick View</button>
                         </div>
                     </div>
                     <div class="product-info">
-                        <h3>Smart Home Hub</h3>
-                        <p class="product-description">Control your home with voice commands</p>
+                        <h3>LETHEREAL Logo Tee</h3>
+                        <p class="product-description">Premium streetwear</p>
                         <div class="product-price">
-                            <span class="price">$149</span>
-                            <span class="original-price">$199</span>
+                            <span class="price">$95</span>
                         </div>
                         <button class="add-to-cart">Add to Cart</button>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About LETHEREAL</h2>
+                    <p>Born from the streets, crafted for the culture. LETHEREAL represents the intersection of urban style and premium quality. Our pieces are designed for those who live authentically and express themselves through fashion.</p>
+                    <p>Every collection tells a story - from our signature hats to our essential tees, each piece is a statement of individuality and street culture.</p>
+                </div>
+                <div class="about-image">
+                    <img src="images/artboard__13_-removebg-preview.png" alt="LETHEREAL Brand">
                 </div>
             </div>
         </div>
@@ -169,8 +185,8 @@
     <section class="newsletter">
         <div class="container">
             <div class="newsletter-content">
-                <h2>Stay Updated</h2>
-                <p>Get exclusive offers and new product alerts</p>
+                <h2>Stay Connected</h2>
+                <p>Get exclusive drops and streetwear updates</p>
                 <form class="newsletter-form">
                     <input type="email" placeholder="Enter your email" required>
                     <button type="submit">Subscribe</button>
@@ -184,22 +200,22 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h3>Luxe</h3>
-                    <p>Crafting premium experiences for modern lifestyles.</p>
+                    <img src="images/LETHEREAL.png" alt="LETHEREAL" class="footer-logo">
+                    <p>Streetwear that defines the culture.</p>
                     <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook"></i></a>
                         <a href="#"><i class="fab fa-instagram"></i></a>
                         <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
                     </div>
                 </div>
                 <div class="footer-section">
                     <h4>Shop</h4>
                     <ul>
                         <li><a href="#">New Arrivals</a></li>
-                        <li><a href="#">Best Sellers</a></li>
-                        <li><a href="#">Sale</a></li>
-                        <li><a href="#">Collections</a></li>
+                        <li><a href="#">Hats</a></li>
+                        <li><a href="#">Sweaters</a></li>
+                        <li><a href="#">Tees</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
@@ -208,7 +224,7 @@
                         <li><a href="#">Contact Us</a></li>
                         <li><a href="#">Shipping Info</a></li>
                         <li><a href="#">Returns</a></li>
-                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Size Guide</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
@@ -222,7 +238,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 Luxe. All rights reserved.</p>
+                <p>&copy; 2024 LETHEREAL. All rights reserved.</p>
             </div>
         </div>
     </footer>

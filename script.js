@@ -105,7 +105,7 @@ const observer = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 // Observe elements for animation
-document.querySelectorAll('.product-card, .category-card').forEach(el => {
+document.querySelectorAll('.product-card, .collection-card, .about-content').forEach(el => {
    el.style.opacity = '0';
    el.style.transform = 'translateY(30px)';
    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
@@ -115,38 +115,36 @@ document.querySelectorAll('.product-card, .category-card').forEach(el => {
 // Notification system
 function showNotification(message, type = 'info') {
    // Remove existing notifications
-   const existingNotification = document.querySelector('.notification');
-   if (existingNotification) {
-      existingNotification.remove();
-   }
+   const existingNotifications = document.querySelectorAll('.notification');
+   existingNotifications.forEach(notification => notification.remove());
 
-   // Create notification element
    const notification = document.createElement('div');
    notification.className = `notification notification-${type}`;
    notification.innerHTML = `
-        <div class="notification-content">
-            <span class="notification-message">${message}</span>
-            <button class="notification-close">&times;</button>
-        </div>
-    `;
+      <div class="notification-content">
+         <span class="notification-message">${message}</span>
+         <button class="notification-close">&times;</button>
+      </div>
+   `;
 
-   // Add styles
+   // Add styles for the notification
    notification.style.cssText = `
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        background: ${type === 'success' ? '#4CAF50' : '#2196F3'};
-        color: white;
-        padding: 15px 20px;
-        border-radius: 10px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        z-index: 10000;
-        transform: translateX(100%);
-        transition: transform 0.3s ease;
-        max-width: 300px;
-    `;
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      background: #000000;
+      color: #ffffff;
+      padding: 15px 20px;
+      border-radius: 5px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      z-index: 10000;
+      transform: translateX(400px);
+      transition: transform 0.3s ease;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+   `;
 
-   // Add to page
    document.body.appendChild(notification);
 
    // Animate in
@@ -157,7 +155,7 @@ function showNotification(message, type = 'info') {
    // Close button functionality
    const closeButton = notification.querySelector('.notification-close');
    closeButton.addEventListener('click', () => {
-      notification.style.transform = 'translateX(100%)';
+      notification.style.transform = 'translateX(400px)';
       setTimeout(() => {
          notification.remove();
       }, 300);
@@ -166,7 +164,7 @@ function showNotification(message, type = 'info') {
    // Auto remove after 5 seconds
    setTimeout(() => {
       if (notification.parentNode) {
-         notification.style.transform = 'translateX(100%)';
+         notification.style.transform = 'translateX(400px)';
          setTimeout(() => {
             notification.remove();
          }, 300);
@@ -176,282 +174,436 @@ function showNotification(message, type = 'info') {
 
 // Quick view modal
 function showQuickViewModal(productName, productPrice) {
-   // Remove existing modal
-   const existingModal = document.querySelector('.quick-view-modal');
-   if (existingModal) {
-      existingModal.remove();
-   }
+   // Remove existing modals
+   const existingModals = document.querySelectorAll('.quick-view-modal');
+   existingModals.forEach(modal => modal.remove());
 
-   // Create modal
    const modal = document.createElement('div');
    modal.className = 'quick-view-modal';
    modal.innerHTML = `
-        <div class="modal-overlay">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3>${productName}</h3>
-                    <button class="modal-close">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <div class="product-preview">
-                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="${productName}">
-                    </div>
-                    <div class="product-details">
-                        <h4>${productName}</h4>
-                        <p class="product-description">Experience premium quality and innovative design with this exceptional product.</p>
-                        <div class="product-price">
-                            <span class="price">${productPrice}</span>
-                            <span class="original-price">$${parseInt(productPrice.replace('$', '')) + 100}</span>
-                        </div>
-                        <div class="product-options">
-                            <div class="quantity-selector">
-                                <label>Quantity:</label>
-                                <select>
-                                    <option value="1">1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4">4</option>
-                                    <option value="5">5</option>
-                                </select>
-                            </div>
-                        </div>
-                        <button class="add-to-cart-modal">Add to Cart</button>
-                    </div>
-                </div>
+      <div class="modal-overlay">
+         <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-header">
+               <h2>${productName}</h2>
+               <p class="modal-price">${productPrice}</p>
             </div>
-        </div>
-    `;
+            <div class="modal-body">
+               <div class="product-gallery">
+                  <img src="images/artboard__17_-removebg-preview.png" alt="${productName}" class="main-image">
+                  <div class="thumbnail-images">
+                     <img src="images/artboard__17_-removebg-preview.png" alt="Thumbnail 1" class="thumbnail active">
+                     <img src="images/artboard__16_-removebg-preview.png" alt="Thumbnail 2" class="thumbnail">
+                     <img src="images/artboard__14_-removebg-preview.png" alt="Thumbnail 3" class="thumbnail">
+                  </div>
+               </div>
+               <div class="product-details">
+                  <h3>Product Details</h3>
+                  <p>Premium streetwear piece from LETHEREAL collection. Made with high-quality materials and designed for the culture.</p>
+                  
+                  <div class="size-selection">
+                     <h4>Select Size</h4>
+                     <div class="size-options">
+                        <button class="size-btn" data-size="S">S</button>
+                        <button class="size-btn active" data-size="M">M</button>
+                        <button class="size-btn" data-size="L">L</button>
+                        <button class="size-btn" data-size="XL">XL</button>
+                     </div>
+                  </div>
+                  
+                  <div class="quantity-selection">
+                     <h4>Quantity</h4>
+                     <div class="quantity-controls">
+                        <button class="qty-btn" data-action="decrease">-</button>
+                        <span class="quantity">1</span>
+                        <button class="qty-btn" data-action="increase">+</button>
+                     </div>
+                  </div>
+                  
+                  <button class="add-to-cart-modal">Add to Cart</button>
+               </div>
+            </div>
+         </div>
+      </div>
+   `;
 
-   //    // Add styles
-   //    modal.style.cssText = `
-   //    position: fixed;
-   //    top: 0;
-   //    left: 0;
-   //    width: 100%;
-   //    height: 100%;
-   //    z-index: 10000;
-   //    display: flex;
-   //    align-items: center;
-   //    justify-content: center;
-   //    padding: 20px;
-   //    box-sizing: border-box;
-   // `;
-
-   //    const overlay = modal.querySelector('.modal-overlay');
-   //    overlay.style.cssText = `
-   //    position: absolute;
-   //    top: 0;
-   //    left: 0;
-   //    width: 100%;
-   //    height: 100%;
-   //    background: rgba(0, 0, 0, 0.5);
-   //    display: flex;
-   //    align-items: center;
-   //    justify-content: center;
-   //    padding: 20px;
-   //    box-sizing: border-box;
-   // `;
-
-   //    const content = modal.querySelector('.modal-content');
-   //    content.style.cssText = `
-   //    background: white;
-   //    border-radius: 20px;
-   //    max-width: 600px;
-   //    width: 100%;
-   //    max-height: 80vh;
-   //    overflow-y: auto;
-   //    padding: 20px;
-   //    position: relative;
-   //    transform: scale(0.95);
-   //    opacity: 0;
-   //    transition: all 0.3s ease;
-   //    box-sizing: border-box;
-   // `;
-
-
-
-   //    // Add image-specific styling
-   //    const images = content.querySelectorAll('img');
-   //    images.forEach(img => {
-   //       img.style.cssText = `
-   //        max-width: 100%;
-   //        height: auto;
-   //        display: block;
-   //        margin-bottom: 15px;
-   //        border-radius: 10px;
-   //    `;
-   //    });
-
-
+   // Add styles for the modal
    modal.style.cssText = `
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    box-sizing: border-box;
-`;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+   `;
 
    const overlay = modal.querySelector('.modal-overlay');
    overlay.style.cssText = `
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    box-sizing: border-box;
-`;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+   `;
 
    const content = modal.querySelector('.modal-content');
    content.style.cssText = `
-    background: white;
-    border-radius: 20px;
-    max-width: 600px;
-    width: 100%;
-    max-height: 80vh;
-    overflow-y: auto;
-    padding: 20px;
-    position: relative;
-    transform: scale(0.95);
-    opacity: 0;
-    transition: all 0.3s ease;
-    box-sizing: border-box;
-`;
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 15px;
+      max-width: 900px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      color: #000000;
+      transform: scale(0.8);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+   `;
 
-   // Style images inside the modal
-   const images = content.querySelectorAll('img');
-   images.forEach(img => {
+   const closeBtn = modal.querySelector('.modal-close');
+   closeBtn.style.cssText = `
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: #000000;
+      font-size: 2rem;
+      cursor: pointer;
+      z-index: 1;
+      transition: all 0.3s ease;
+   `;
+
+   const header = modal.querySelector('.modal-header');
+   header.style.cssText = `
+      padding: 30px 30px 20px;
+      border-bottom: 1px solid #e0e0e0;
+   `;
+
+   const headerTitle = header.querySelector('h2');
+   headerTitle.style.cssText = `
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #000000;
+   `;
+
+   const price = header.querySelector('.modal-price');
+   price.style.cssText = `
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #000000;
+   `;
+
+   const body = modal.querySelector('.modal-body');
+   body.style.cssText = `
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+   `;
+
+   const gallery = modal.querySelector('.product-gallery');
+   gallery.style.cssText = `
+      text-align: center;
+   `;
+
+   const mainImage = gallery.querySelector('.main-image');
+   mainImage.style.cssText = `
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      transition: transform 0.3s ease;
+   `;
+
+   const thumbnails = gallery.querySelector('.thumbnail-images');
+   thumbnails.style.cssText = `
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+   `;
+
+   const thumbnailImgs = gallery.querySelectorAll('.thumbnail');
+   thumbnailImgs.forEach(img => {
       img.style.cssText = `
-        max-width: 100%;
-        height: auto;
-        display: block;
-        margin-bottom: 15px;
-        border-radius: 10px;
-    `;
+         width: 60px;
+         height: 60px;
+         object-fit: cover;
+         border-radius: 5px;
+         cursor: pointer;
+         border: 2px solid transparent;
+         transition: all 0.3s ease;
+      `;
    });
 
-   // Style the add-to-cart button
-   const addToCartBtn = content.querySelector('.add-to-cart-modal');
-   if (addToCartBtn) {
-      addToCartBtn.style.cssText = `
-        width: 100%;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        border: none;
-        padding: 12px;
-        border-radius: 10px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        margin-top: 20px;
-        display: block;
-    `;
+   const details = modal.querySelector('.product-details');
+   details.style.cssText = `
+      color: #666666;
+   `;
 
-      // Add hover effect (JS can't do :hover, so you’d need CSS or JS events)
-      addToCartBtn.addEventListener('mouseenter', () => {
-         addToCartBtn.style.transform = 'translateY(-2px)';
-         addToCartBtn.style.boxShadow = '0 10px 30px rgba(102, 126, 234, 0.3)';
-      });
+   const detailsTitle = details.querySelector('h3');
+   detailsTitle.style.cssText = `
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #000000;
+   `;
 
-      addToCartBtn.addEventListener('mouseleave', () => {
-         addToCartBtn.style.transform = 'none';
-         addToCartBtn.style.boxShadow = 'none';
-      });
-   }
+   const detailsText = details.querySelector('p');
+   detailsText.style.cssText = `
+      margin-bottom: 2rem;
+      line-height: 1.6;
+   `;
 
+   const sizeSection = details.querySelector('.size-selection');
+   sizeSection.style.cssText = `
+      margin-bottom: 2rem;
+   `;
 
-   // Add to page
+   const sizeTitle = sizeSection.querySelector('h4');
+   sizeTitle.style.cssText = `
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #000000;
+   `;
+
+   const sizeOptions = sizeSection.querySelector('.size-options');
+   sizeOptions.style.cssText = `
+      display: flex;
+      gap: 10px;
+   `;
+
+   const sizeBtns = sizeOptions.querySelectorAll('.size-btn');
+   sizeBtns.forEach(btn => {
+      btn.style.cssText = `
+         padding: 10px 20px;
+         background: #f8f8f8;
+         border: 1px solid #e0e0e0;
+         color: #000000;
+         cursor: pointer;
+         transition: all 0.3s ease;
+      `;
+   });
+
+   const qtySection = details.querySelector('.quantity-selection');
+   qtySection.style.cssText = `
+      margin-bottom: 2rem;
+   `;
+
+   const qtyTitle = qtySection.querySelector('h4');
+   qtyTitle.style.cssText = `
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #000000;
+   `;
+
+   const qtyControls = qtySection.querySelector('.quantity-controls');
+   qtyControls.style.cssText = `
+      display: flex;
+      align-items: center;
+      gap: 15px;
+   `;
+
+   const qtyBtns = qtyControls.querySelectorAll('.qty-btn');
+   qtyBtns.forEach(btn => {
+      btn.style.cssText = `
+         width: 40px;
+         height: 40px;
+         background: #f8f8f8;
+         border: 1px solid #e0e0e0;
+         color: #000000;
+         cursor: pointer;
+         transition: all 0.3s ease;
+      `;
+   });
+
+   const quantity = qtyControls.querySelector('.quantity');
+   quantity.style.cssText = `
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #000000;
+      min-width: 30px;
+      text-align: center;
+   `;
+
+   const addToCartBtn = details.querySelector('.add-to-cart-modal');
+   addToCartBtn.style.cssText = `
+      width: 100%;
+      padding: 15px;
+      background: #000000;
+      color: #ffffff;
+      border: none;
+      border-radius: 0;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+   `;
+
    document.body.appendChild(modal);
 
-   // Animate in
+   // Animate modal in
    setTimeout(() => {
+      modal.style.opacity = '1';
       content.style.transform = 'scale(1)';
       content.style.opacity = '1';
-   }, 100);
+   }, 10);
 
-   // Close functionality
-   const closeButton = modal.querySelector('.modal-close');
-   const overlayClick = modal.querySelector('.modal-overlay');
-
+   // Event listeners
    function closeModal() {
+      modal.style.opacity = '0';
       content.style.transform = 'scale(0.8)';
       content.style.opacity = '0';
       setTimeout(() => {
          modal.remove();
-      }, 300);
+      }, 400);
    }
 
-   closeButton.addEventListener('click', closeModal);
-   overlayClick.addEventListener('click', (e) => {
-      if (e.target === overlayClick) {
-         closeModal();
-      }
+   closeBtn.addEventListener('click', closeModal);
+   overlay.addEventListener('click', closeModal);
+
+   // Close button hover effect
+   closeBtn.addEventListener('mouseenter', () => {
+      closeBtn.style.transform = 'scale(1.2)';
+      closeBtn.style.color = '#e74c3c';
+   });
+
+   closeBtn.addEventListener('mouseleave', () => {
+      closeBtn.style.transform = 'scale(1)';
+      closeBtn.style.color = '#000000';
+   });
+
+   // Size selection
+   sizeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+         sizeBtns.forEach(b => {
+            b.style.background = '#f8f8f8';
+            b.style.borderColor = '#e0e0e0';
+            b.style.color = '#000000';
+         });
+         btn.style.background = '#000000';
+         btn.style.borderColor = '#000000';
+         btn.style.color = '#ffffff';
+      });
+   });
+
+   // Quantity controls
+   let qty = 1;
+   qtyBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+         const action = btn.dataset.action;
+         if (action === 'increase') {
+            qty++;
+         } else if (action === 'decrease' && qty > 1) {
+            qty--;
+         }
+         quantity.textContent = qty;
+         
+         // Add animation to quantity change
+         quantity.style.transform = 'scale(1.2)';
+         setTimeout(() => {
+            quantity.style.transform = 'scale(1)';
+         }, 200);
+      });
    });
 
    // Add to cart from modal
-   const addToCartModal = modal.querySelector('.add-to-cart-modal');
-   addToCartModal.addEventListener('click', () => {
+   addToCartBtn.addEventListener('click', () => {
       cartCount++;
       cartCountElement.textContent = cartCount;
       showNotification('Product added to cart!', 'success');
       closeModal();
    });
+
+   // Thumbnail click
+   thumbnailImgs.forEach((thumb, index) => {
+      thumb.addEventListener('click', () => {
+         thumbnailImgs.forEach(t => t.style.borderColor = 'transparent');
+         thumb.style.borderColor = '#000000';
+         // Change main image with animation
+         mainImage.style.transform = 'scale(0.95)';
+         setTimeout(() => {
+            mainImage.src = thumb.src;
+            mainImage.style.transform = 'scale(1)';
+         }, 150);
+      });
+   });
+
+   // Hover effects for buttons
+   addToCartBtn.addEventListener('mouseenter', () => {
+      addToCartBtn.style.transform = 'translateY(-2px)';
+      addToCartBtn.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.2)';
+   });
+
+   addToCartBtn.addEventListener('mouseleave', () => {
+      addToCartBtn.style.transform = 'translateY(0)';
+      addToCartBtn.style.boxShadow = 'none';
+   });
+
+   // Hover effects for size buttons
+   sizeBtns.forEach(btn => {
+      btn.addEventListener('mouseenter', () => {
+         if (!btn.classList.contains('active')) {
+            btn.style.transform = 'scale(1.05)';
+         }
+      });
+      
+      btn.addEventListener('mouseleave', () => {
+         btn.style.transform = 'scale(1)';
+      });
+   });
+
+   // Hover effects for quantity buttons
+   qtyBtns.forEach(btn => {
+      btn.addEventListener('mouseenter', () => {
+         btn.style.transform = 'scale(1.1)';
+      });
+      
+      btn.addEventListener('mouseleave', () => {
+         btn.style.transform = 'scale(1)';
+      });
+   });
 }
 
-// Lazy loading for images
-const images = document.querySelectorAll('img');
-const imageObserver = new IntersectionObserver((entries, observer) => {
-   entries.forEach(entry => {
-      if (entry.isIntersecting) {
-         const img = entry.target;
-         img.src = img.dataset.src || img.src;
-         img.classList.remove('lazy');
-         imageObserver.unobserve(img);
+// Active navigation highlighting
+function updateActiveNavLink() {
+   const sections = document.querySelectorAll('section[id]');
+   const navLinks = document.querySelectorAll('.nav-link');
+
+   let current = '';
+   sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.clientHeight;
+      if (window.scrollY >= (sectionTop - 200)) {
+         current = section.getAttribute('id');
       }
    });
-});
 
-images.forEach(img => {
-   if (img.dataset.src) {
-      imageObserver.observe(img);
-   }
-});
+   navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+         link.classList.add('active');
+      }
+   });
+}
 
-// Add loading animation
-window.addEventListener('load', () => {
-   document.body.classList.add('loaded');
-});
+window.addEventListener('scroll', updateActiveNavLink);
 
-// Add some fun interactions
+// Initialize
 document.addEventListener('DOMContentLoaded', () => {
-   // Parallax effect for hero section
-   window.addEventListener('scroll', () => {
-      const scrolled = window.pageYOffset;
-      const hero = document.querySelector('.hero');
-      if (hero) {
-         hero.style.transform = `translateY(${scrolled * 0.5}px)`;
-      }
-   });
-
-   // Add hover effects to category cards
-   const categoryCards = document.querySelectorAll('.category-card');
-   categoryCards.forEach(card => {
-      card.addEventListener('mouseenter', () => {
-         card.style.transform = 'translateY(-10px) scale(1.02)';
-      });
-
-      card.addEventListener('mouseleave', () => {
-         card.style.transform = 'translateY(0) scale(1)';
-      });
-   });
+   updateActiveNavLink();
 }); 
